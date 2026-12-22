@@ -16,7 +16,7 @@ public class PaymentValidatorHandler {
     @Autowired
     private AuditLogRepository auditLogRepository;
 
-  @Transactional(propagation = Propagation.NESTED)
+  @Transactional(transactionManager = "jdbcTransactionManager", propagation = Propagation.NESTED)
     public void validatePayment(Order order) {
         // Assume payment processing happens here
         boolean paymentSuccessful = false;
